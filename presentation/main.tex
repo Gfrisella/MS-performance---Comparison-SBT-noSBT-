@@ -1,0 +1,376 @@
+%% MS performance at the tracking stations: FairShip TRY_2026, muons and secondaries at DSST1-4, SBT vs no SBT.
+%% bt_beamer layout. Build: latexmk main.tex (plots from ../plots via the symlink plots/)
+\documentclass[aspectratio=169,10pt]{beamer}
+\usepackage{beamerthemebt}
+\usepackage{booktabs,siunitx}
+\graphicspath{{../plots/}{figs/}}
+\renewcommand{\btshort}{MS performance at DSST1--4}
+\renewcommand{\btdate}{December 2026}
+\newcommand{\btb}{\fontsize{6.1pt}{8.2pt}\selectfont}
+\newcommand{\btf}{\fontsize{5.4pt}{7.2pt}\selectfont}
+\newcommand{\bts}{\fontsize{4.9pt}{6.4pt}\selectfont}
+\newcommand{\headline}[3]{{\fontsize{17pt}{19pt}\selectfont\color{cern}#1}\,{\fontsize{8pt}{9pt}\selectfont\color{cern}#2}\par\vspace{2pt}{\fontsize{5.2pt}{6.6pt}\selectfont\color{muted}#3\par}\vspace{4pt}}
+\newcommand{\oi}[4]{\outlineitem{#1}{#2}{#3}{\ifnum#4=0 1\else\ifnum#4=#1 1\else 0.3\fi\fi}}
+\newcommand{\outlineframe}[1]{\begin{btframe}{}{Outline}\begin{outlinelist}
+ \oi{1}{Framework}{FairShip TRY\_2026 geometry and definitions}{#1}
+ \oi{2}{Initial sample}{2018 FairShip muon background}{#1}
+ \oi{3}{Simulation}{productions on lxplus, with and without SBT}{#1}
+ \oi{4}{Tracking stations}{occupancy in DSST1--4 and good tracks}{#1}
+ \oi{5}{Secondaries}{composition, origin and maps at DSST1}{#1}
+ \oi{6}{SBT vs no SBT}{first look, full sample in production}{#1}
+ \oi{7}{Summary}{numbers and next steps}{#1}
+\end{outlinelist}\end{btframe}}
+
+\begin{document}
+
+{\setbeamertemplate{footline}{}
+\begin{frame}[plain]
+\begin{tikzpicture}[remember picture,overlay]
+  \fill[cern] (current page.south west) rectangle (current page.north east);
+  \node[anchor=north west,text width=330pt,align=left,text=white,inner sep=0,font=\fontsize{16.4pt}{18pt}\selectfont]
+    at ([xshift=22.8pt,yshift=-70pt]current page.north west) {MS performance at the tracking stations};
+  \node[anchor=north west,text width=380pt,align=left,text=white!88!cern,inner sep=0,font=\fontsize{7.74pt}{9.5pt}\selectfont]
+    at ([xshift=22.8pt,yshift=-100pt]current page.north west) {Straw occupancy, good tracks and secondaries in DSST1--4, FairShip TRY\_2026 full physics, with and without SBT};
+  \node[anchor=north west,text width=380pt,align=left,text=white,inner sep=0,font=\fontsize{6.6pt}{10.5pt}\selectfont]
+    at ([xshift=22.8pt,yshift=-140pt]current page.north west) {\underline{Guglielmo Frisella}\textsuperscript{1, 2}\par\vspace{2.7pt}{\fontsize{4.78pt}{7.2pt}\selectfont\color{white!78!cern}\textsuperscript{1}University of Zurich\newline{}\textsuperscript{2}European Organization for Nuclear Research (CERN)}};
+  \node[anchor=south west,inner sep=0,text=white!78!cern,font=\fontsize{5.2pt}{6pt}\selectfont]
+    at ([xshift=22.8pt,yshift=17.3pt]current page.south west) {9 December 2026};
+  \node[anchor=south east,inner sep=0] at ([xshift=-22.8pt,yshift=15.5pt]current page.south east)
+    {\includegraphics[height=13.7pt]{logos/logo_uzh.png}\hspace{9pt}\includegraphics[height=20pt]{logos/logo_ship.png}};
+\end{tikzpicture}
+\end{frame}}
+
+\outlineframe{0}
+
+%% =====================================================================
+\section{Framework}
+\outlineframe{1}
+\begin{btframe}{1 · Framework · geometry}{FairShip TRY\_2026: from the target to the timing detector}
+  \centering
+  \includegraphics[width=\textwidth]{layout.png}
+  \vspace{-2pt}
+  \begin{columns}[T]
+    \begin{column}{0.48\textwidth}\btf
+      \begin{itemize}
+        \item FairShip (branch \texttt{feat/vessel-balloon-only}), muon shield \texttt{TRY\_2026}: hadron absorber + MS1--MS7, ends at $z=\SI{32.18}{m}$
+        \item Decay vessel $z = 33.27$--\SI{83.27}{m}, helium, $4\times\SI{6}{m}$ at the end
+      \end{itemize}
+    \end{column}
+    \begin{column}{0.48\textwidth}\btf
+      \begin{itemize}
+        \item Straw stations DSST1/2 at 84.0/\SI{86.0}{m}, spectrometer magnet 88.1--\SI{91.4}{m}, DSST3/4 at 93.0/\SI{95.0}{m}
+        \item Timing detector (TD) at \SI{96.1}{m}; all $z$ in the FairShip frame
+      \end{itemize}
+    \end{column}
+  \end{columns}
+\end{btframe}
+
+\begin{btframe}{1 · Framework · definitions}{Straw stations, rates and good tracks}
+  \begin{columns}[T]
+    \begin{column}{0.52\textwidth}\btb
+      \begin{itemize}
+        \item Each station: 4 views $\times$ 2 layers of \SI{4}{m} straws, \SI{2}{cm} pitch, aperture $|x|<\SI{2}{m}$, $|y|<\SI{3}{m}$
+        \item \textbf{Straw hit} = one (track, straw) pair per event, from \texttt{strawtubesPoint}
+        \item \textbf{Rate per straw} = rate through one layer / active straws (301 or 316), mean over the 8 layers
+        \item \textbf{Station rate} = rate through one layer (mean of the 8)
+        \item \textbf{Good track} = $p>\SI{1}{GeV/c}$ + crosses all 4 stations + FairShip TD hit
+      \end{itemize}
+    \end{column}
+    \begin{column}{0.44\textwidth}\bts
+      \begin{tabular}{@{}ll@{}}\toprule
+        particle classes & $e^\pm$, $\pi^\pm$, p, K$^\pm$, other, \\
+                         & $\mu^\pm$ initial sample, $\mu^\pm$ secondary \\
+        initial-sample $\mu$ & $|$pdg$|=13$, process Transportation \\
+        secondary & charged, not the initial muon \\
+        neutral ($\gamma$, n) & reported apart \\
+        momentum cut & also $p>\SI{1}{GeV/c}$ at the hit \\
+        units & Hz per \SI{4e13}{PoT} spill \\ \bottomrule
+      \end{tabular}
+    \end{column}
+  \end{columns}
+\end{btframe}
+
+%% =====================================================================
+\section{Initial sample}
+\outlineframe{2}
+\begin{btframe}{2 · Initial sample}{2018 FairShip muon background}
+  \begin{columns}[T]
+    \begin{column}{0.64\textwidth}
+      \includegraphics[width=\textwidth]{input_sample.png}
+    \end{column}
+    \begin{column}{0.33\textwidth}\btf
+      \begin{itemize}
+        \item 67 files, \num{6.60e10} PoT, Pythia\,8 + Geant4\,10.1 (2018 target), muons with $E>\SI{10}{GeV}$ behind the 2018 absorber
+        \item FairShip \texttt{--MuonBack} starts them at that plane; 4160 jobs $\times$ \num{1e5} = \num{4.12e8} muons
+        \item Weights: 768.75 minimum bias, 7.69 boosted dimuon/photon channels, 326.16 charm
+        \item \textbf{\SI{14.2}{GHz}} of muons per \SI{4e13}{PoT}
+        \item Few heavy weights $\Rightarrow$ muon maxima per straw are statistics limited
+      \end{itemize}
+    \end{column}
+  \end{columns}
+\end{btframe}
+
+%% =====================================================================
+\section{Simulation}
+\outlineframe{3}
+\begin{btframe}{3 · Simulation · productions}{FairShip productions on lxplus (condor)}
+  \bts
+  \begin{tabular}{@{}lllll@{}}\toprule
+    sample & vessel & options & jobs & status \\ \midrule
+    \texttt{TRY\_2026\_EM\_noSBT\_full} & 0.35 mm mylar balloon only & \texttt{--MuonBack --balloonOnly} & 4160 & done \\
+    \texttt{TRY\_2026\_EM\_SBT\_test}   & balloon + Al walls + LS SBT & \texttt{--MuonBack} & 1 & done (4.3 h) \\
+    \texttt{TRY\_2026\_EM\_SBT\_full}   & balloon + Al walls + LS SBT & \texttt{--MuonBack} & 4160 & \textbf{running} (21208171) \\
+    \texttt{TRY\_2026\_EM\_SST1\_origin} & balloon + Al walls + LS SBT & \texttt{--MuonBackSSTOnly --MuonBackFromOrigin} & 4160 & done, \textbf{biased} \\ \bottomrule
+  \end{tabular}
+  \vspace{8pt}
+  \begin{columns}[T]
+    \begin{column}{0.48\textwidth}\btf
+      \begin{itemize}
+        \item Same FairShip checkout and same input files: \textbf{the SBT is the only difference} between noSBT\_full and SBT\_full
+        \item Full physics, all secondaries tracked down to the cavern walls, no event filter
+      \end{itemize}
+    \end{column}
+    \begin{column}{0.48\textwidth}\btf
+      \begin{itemize}
+        \item SST1\_origin keeps only events with a muon at the plane before DSST1 $\Rightarrow$ loses the EM showers of the other muons; backup only
+        \item Analysis: \texttt{Straw\_rate\_DSST\_v2.py} on condor (100 jobs per sample), merged histograms
+      \end{itemize}
+    \end{column}
+  \end{columns}
+\end{btframe}
+
+%% =====================================================================
+\section{Tracking stations}
+\outlineframe{4}
+\begin{btframe}{4 · Stations · vs y}{Rate per straw in the four stations (no SBT)}
+  \begin{columns}[T]
+    \begin{column}{0.66\textwidth}
+      \includegraphics[width=\textwidth]{unbiased_straw_vs_y.png}
+    \end{column}
+    \begin{column}{0.31\textwidth}\btf
+      \begin{itemize}
+        \item Horizontal views, mean of the 4 layers
+        \item DSST1 \textbf{193 kHz}, DSST2 \textbf{122 kHz} per straw: soft $e^\pm$, flat in $y$
+        \item The magnet sweeps them: DSST3/4 \textbf{5 kHz}
+        \item Hadrons $p>1$ and muons: $\approx$0.1 kHz per straw
+      \end{itemize}
+    \end{column}
+  \end{columns}
+\end{btframe}
+
+\begin{btframe}{4 · Stations · by particle}{Mean rate per straw by particle type (no SBT)}
+  \centering\bts
+  \begin{tabular}{@{}lrrrr|rrrr@{}}\toprule
+    & \multicolumn{4}{c|}{all momenta} & \multicolumn{4}{c}{$p>\SI{1}{GeV/c}$} \\
+    & DSST1 & DSST2 & DSST3 & DSST4 & DSST1 & DSST2 & DSST3 & DSST4 \\ \midrule
+    all charged & \textbf{193 kHz} & \textbf{122 kHz} & \textbf{4.96 kHz} & \textbf{5.25 kHz} & 236 Hz & 196 Hz & 134 Hz & 158 Hz \\
+    $e^\pm$ & 192 kHz & 121 kHz & 4.69 kHz & 4.97 kHz & 26 Hz & 26 Hz & 17 Hz & 16 Hz \\
+    $\pi^\pm$ & 271 Hz & 180 Hz & 63 Hz & 56 Hz & 59 Hz & 51 Hz & 36 Hz & 34 Hz \\
+    p & 322 Hz & 208 Hz & 99 Hz & 70 Hz & 108 Hz & 78 Hz & 37 Hz & 23 Hz \\
+    K$^\pm$ + other & 6.3 Hz & 6.4 Hz & 3.6 Hz & 3.9 Hz & 0.6 Hz & 1.4 Hz & 0.4 Hz & 0.3 Hz \\
+    $\mu^\pm$ initial sample & 66 Hz & 63 Hz & 61 Hz & 112 Hz$^*$ & 31 Hz & 30 Hz & 38 Hz & 80 Hz$^*$ \\
+    $\mu^\pm$ secondary & 163 Hz & 118 Hz & 46 Hz & 39 Hz & 10 Hz & 10 Hz & 6 Hz & 5 Hz \\ \midrule
+    station (one layer) & 59.5 MHz & 37.6 MHz & 1.53 MHz & 1.62 MHz & & & & \\
+    max per straw & 252 kHz & 164 kHz & 10.6 kHz & 12.9 kHz & & & & \\ \bottomrule
+  \end{tabular}
+  \vspace{6pt}\par\btf
+  \begin{itemize}
+    \item 99.5\,\% of the occupancy is $e^\pm$; neutral points ($\gamma$, n) not counted (64 Hz per straw at DSST1)
+    \item $^*$ fluctuation from a few MC muons of weight 326 and 769; initial-sample muons $\approx$\SI{20}{kHz} through each station
+  \end{itemize}
+\end{btframe}
+
+\begin{btframe}{4 · Stations · spectra}{Momentum of the tracks crossing each station (no SBT)}
+  \begin{columns}[T]
+    \begin{column}{0.66\textwidth}
+      \includegraphics[width=\textwidth]{unbiased_spectra.png}
+    \end{column}
+    \begin{column}{0.31\textwidth}\btf
+      \begin{itemize}
+        \item $e^\pm$ peak at $\approx$\SI{10}{MeV/c}, tail to a few GeV
+        \item p, $\pi^\pm$, secondary $\mu$: 0.1 to a few GeV/c
+        \item Initial-sample muons: hard component 100--300 GeV/c
+        \item Downstream of the magnet only the soft $e^\pm$ below $\sim$\SI{100}{MeV/c} disappear
+      \end{itemize}
+    \end{column}
+  \end{columns}
+\end{btframe}
+
+\begin{btframe}{4 · Stations · good tracks}{Good tracks: $p>1$ GeV/c, all 4 stations and the TD (no SBT)}
+  \begin{columns}[T]
+    \begin{column}{0.56\textwidth}\bts
+      \begin{tabular}{@{}lrrr@{}}\toprule
+        at DSST1 & all momenta & $p>\SI{1}{GeV/c}$ & good \\ \midrule
+        $\mu^\pm$ initial sample & 18.0 kHz & 9.7 kHz & \textbf{5.3 kHz} \\
+        secondaries & 42.8 MHz & 63.1 kHz & \textbf{16.9 kHz} \\
+        \quad $e^\pm$ & 42.6 MHz & 6.2 kHz & 4.2 kHz \\
+        \quad $\pi^\pm$ & 83 kHz & 21.1 kHz & 7.1 kHz \\
+        \quad p & 101 kHz & 32.4 kHz & 4.5 kHz \\
+        \quad $\mu^\pm$ secondary & 43 kHz & 3.2 kHz & 1.0 kHz \\ \midrule
+        \textbf{total good tracks} & & & \textbf{22.2 kHz} \\ \bottomrule
+      \end{tabular}
+    \end{column}
+    \begin{column}{0.40\textwidth}\btf
+      \begin{itemize}
+        \item Tracks at the scoring plane in front of DSST1, followed through the field map to DSST2--4 and TD
+        \item \textbf{22 kHz} of good tracks per spill, 3/4 of them secondaries
+        \item Good secondaries come from MS7 (7.1 kHz), the cavern walls (5.5) and the cavern air (3.5)
+        \item 99\,\% of events with a good track have only one
+        \item Origin sample: 3086 of 4160 files, $\pm$14\,\% stat.
+      \end{itemize}
+    \end{column}
+  \end{columns}
+\end{btframe}
+
+%% =====================================================================
+\section{Secondaries}
+\outlineframe{5}
+\begin{btframe}{5 · Secondaries · spectra}{What crosses DSST1 (no SBT)}
+  \begin{columns}[T]
+    \begin{column}{0.62\textwidth}
+      \includegraphics[width=\textwidth]{dsst1_sec_spectra.png}
+    \end{column}
+    \begin{column}{0.35\textwidth}\btf
+      \begin{itemize}
+        \item $e^\pm$: \textbf{42.5 MHz}, peak at \SI{10}{MeV/c}: the occupancy
+        \item Above 1 GeV/c: p (32 kHz) and $\pi^\pm$ (21 kHz), then $e^\pm$ (6 kHz) and secondary $\mu$
+        \item Initial-sample muons \textbf{19.8 kHz}, mostly 100--300 GeV/c
+      \end{itemize}
+    \end{column}
+  \end{columns}
+\end{btframe}
+
+\begin{btframe}{5 · Secondaries · origin}{Where the secondaries at DSST1 are produced}
+  \centering
+  \includegraphics[width=0.84\textwidth]{dsst1_sec_origin_z.png}
+  \btf
+  \begin{columns}[T]
+    \begin{column}{0.48\textwidth}
+      \begin{itemize}
+        \item All momenta: cavern walls 20 MHz, cavern air 13 MHz, MS7 4.3, MS4--MS6 4.0, vessel 1.1 MHz
+      \end{itemize}
+    \end{column}
+    \begin{column}{0.48\textwidth}
+      \begin{itemize}
+        \item $p>1$: cavern walls \textbf{46 kHz} (p, $\pi$), MS7 9.7 kHz; good: MS7 7.1, walls 5.5, air 3.5 kHz
+      \end{itemize}
+    \end{column}
+  \end{columns}
+\end{btframe}
+
+\begin{btframe}{5 · Secondaries · origin map}{Production point of the secondaries at DSST1 ($p>1$ GeV/c)}
+  \begin{columns}[T]
+    \begin{column}{0.68\textwidth}
+      \includegraphics[width=\textwidth]{dsst1_sec_origin_map.png}
+    \end{column}
+    \begin{column}{0.29\textwidth}\btf
+      \begin{itemize}
+        \item Top: $x$ vs $z$; bottom: $y$ vs $z$
+        \item MS7 back face and the cavern floor under the vessel ($y\approx$ \SI{-3.4}{m})
+        \item Salève-side wall at $x\approx$ \SI{-4.6}{m}
+        \item Inside the balloon: air and helium interactions
+      \end{itemize}
+    \end{column}
+  \end{columns}
+\end{btframe}
+
+\begin{btframe}{5 · Secondaries · maps}{Iso-rate maps at DSST1}
+  \centering
+  \includegraphics[width=0.95\textwidth]{dsst1_isorate.png}
+  \btf
+  \begin{itemize}
+    \item Secondaries all momenta: \textbf{178 Hz/cm\textsuperscript{2}} mean, higher on the $-x$ side (Salève wall)
+    \item $p>1$: 0.26 Hz/cm\textsuperscript{2}; initial-sample muons 0.08 Hz/cm\textsuperscript{2} (825 MC muons, spots = single heavy weights)
+  \end{itemize}
+\end{btframe}
+
+\begin{btframe}{5 · Secondaries · p--p\textsubscript{T}}{Momentum and transverse momentum at DSST1}
+  \begin{columns}[T]
+    \begin{column}{0.46\textwidth}
+      \includegraphics[width=\textwidth]{dsst1_sec_ppt.png}
+    \end{column}
+    \begin{column}{0.50\textwidth}\btf
+      \begin{itemize}
+        \item Non-muon secondaries, all momenta
+        \item Bulk at $p\sim$ 1--\SI{100}{MeV/c} with $p_T\approx p$: isotropic soft $e^\pm$ from showers in walls and air
+        \item Above 1 GeV/c the tracks are forward ($p_T \lesssim \SI{1}{GeV/c}$)
+      \end{itemize}
+    \end{column}
+  \end{columns}
+\end{btframe}
+
+%% =====================================================================
+\section{SBT vs no SBT}
+\outlineframe{6}
+\begin{btframe}{6 · SBT · first look}{$e^\pm$ at DSST1 with and without SBT (one input file)}
+  \begin{columns}[T]
+    \begin{column}{0.62\textwidth}
+      \includegraphics[width=\textwidth]{sbt_test_origin_z.png}
+    \end{column}
+    \begin{column}{0.35\textwidth}\bts
+      \begin{tabular}{@{}lrr@{}}\toprule
+        per straw, 1 file & no SBT & SBT \\ \midrule
+        DSST1 all charged & 167 kHz & 35 kHz \\
+        DSST2 all charged & 105 kHz & 3.4 kHz \\
+        DSST3 all charged & 11 kHz & 1.0 kHz \\
+        DSST4 all charged & 1.6 kHz & 1.4 kHz \\ \bottomrule
+      \end{tabular}
+      \vspace{4pt}\par\btf
+      \begin{itemize}
+        \item Without SBT 97\,\% of the $e^\pm$ come from the shield and along the vessel, through \SI{0.35}{mm} of mylar
+        \item The Al walls + LS cells absorb them: only 41 of 611 MC $e^\pm$ remain
+        \item One file, few heavy weights: \textbf{indicative only}
+      \end{itemize}
+    \end{column}
+  \end{columns}
+\end{btframe}
+
+\begin{btframe}{6 · SBT · status}{Full SBT production}
+  \btb
+  \begin{itemize}
+    \item \texttt{TRY\_2026\_EM\_SBT\_full}: 4160 jobs (condor 21208171), $\approx$4.3 h each, same input and options as the no-SBT sample except \texttt{--balloonOnly}
+    \item When finished: same straw job $\Rightarrow$ every table and plot of sections 4 and 5 with and without SBT
+    \item Questions for the full sample:
+      \begin{itemize}
+        \item occupancy at DSST1/2 with the real vessel: the factor $\approx$5 of the test file?
+        \item does the SBT structure add secondaries above 1 GeV/c (good tracks from the walls)?
+        \item origin of the remaining $e^\pm$: vessel end cap, frames, station material
+      \end{itemize}
+  \end{itemize}
+\end{btframe}
+
+%% =====================================================================
+\section{Summary}
+\outlineframe{7}
+\begin{btframe}{7 · Summary}{Summary}
+  \btb
+  \begin{itemize}
+    \item Without SBT: DSST1 \textbf{193 kHz per straw} (max 252), DSST2 \textbf{122 kHz}, DSST3/4 \textbf{5 kHz}, per \SI{4e13}{PoT}
+    \item 99.5\,\% soft $e^\pm$ ($\approx$\SI{10}{MeV/c}) made in the cavern walls, air and shield, reaching the stations through a mylar balloon
+    \item Good tracks ($p>1$, 4 stations + TD): \textbf{22 kHz}, of which 5.3 kHz initial-sample muons and 16.9 kHz secondaries (MS7, cavern walls, air)
+    \item First SBT file: vessel walls + SBT cut the DSST1 occupancy by $\approx$5 and DSST2 by $\approx$30
+  \end{itemize}
+  \vspace{6pt}{\color{cern}\textbf{Next steps}}
+  \begin{itemize}
+    \item Full SBT production $\Rightarrow$ SBT vs no-SBT comparison for occupancy, good tracks and secondaries
+    \item Muon curve with higher statistics (CUDA Nov-4 sample, 2\,\% libraries)
+  \end{itemize}
+\end{btframe}
+
+\appendix
+\begin{btframe}{Backup · filtered sample}{Sample with SBT, only events with a muon at SST1}
+  \centering
+  \includegraphics[width=0.80\textwidth]{station_summary.png}
+  \btf
+  \begin{itemize}
+    \item \texttt{TRY\_2026\_EM\_SST1\_origin} (\texttt{--MuonBackSSTOnly}) keeps only events with a muon at the plane before DSST1
+    \item Muons $p>1$ agree with the unbiased sample (ratio 0.9--1.3); $e^\pm$ 15$\times$ lower: biased, not used
+  \end{itemize}
+\end{btframe}
+
+\begin{btframe}{Backup · SBT test}{Rate per straw vs $y$, SBT vs no SBT, one input file}
+  \centering
+  \includegraphics[width=0.72\textwidth]{sbt_test_straw_vs_y.png}
+\end{btframe}
+
+\end{document}

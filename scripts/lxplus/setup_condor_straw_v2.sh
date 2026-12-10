@@ -1,14 +1,13 @@
-# Run on lxplus: ssh ... 'bash -s' < setup_condor_straw_v2.sh   (idempotent; submits both clusters)
+# Run on lxplus: ssh ... 'bash -s' < setup_condor_straw_v2.sh   (idempotent; noSBT_full cluster; SBT_full: setup_condor_straw_v2_partial.sh)
 set -e
 export TMPDIR=/afs/cern.ch/work/g/gfrisell/straw_v2_test/tmp
 B=/afs/cern.ch/work/g/gfrisell/condor_straw_v2
 OUT=/eos/user/g/gfrisell/Muon_Shield_Analyzer/Output_data_condor
 mkdir -p $B $TMPDIR
 [ -s $B/files_noSBT.txt ] || cp /afs/cern.ch/work/g/gfrisell/condor_straw/files.txt $B/files_noSBT.txt
-[ -s $B/files_SBT.txt ] || find /eos/user/g/gfrisell/MS/Simulation_Results/TRY_2026_EM_SST1_origin -name 'sim_*.root' | sort > $B/files_SBT.txt
 wc -l $B/files_*.txt
-for S in noSBT SBT; do
-  [ $S = noSBT ] && A=Analysis_TRY_2026_EM_noSBT_full || A=Analysis_TRY_2026_EM_SST1_origin
+for S in noSBT; do
+  A=Analysis_TRY_2026_EM_noSBT_full
   mkdir -p $B/$S/out $B/$S/err $B/$S/log $OUT/$A/straw_v2_parts
   cat > $B/$S/run.sh <<EOR
 #!/bin/bash

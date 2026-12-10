@@ -6,7 +6,6 @@ and the large track lists are NOT in the repository; their locations are listed 
 | file | content | made by | from (raw) |
 |---|---|---|---|
 | `straw_v2_noSBT.npz` | per-straw maps `[station 4, view 4, layer 2, straw 330]` per particle class (+ `_p1`, `_w2`), momentum spectra per station (`spec_*`, bins `pbins`); **raw Σw, multiply by 411947589/(n_files·1e5)·0.8** | `scripts/lxplus/Straw_rate_DSST_v2.py` (condor 21202016, 4160 files) | `/eos/user/g/gfrisell/MS/TRY_2026_EM_noSBT_full` (lxplus) |
-| `straw_v2_SBT_SST1filtered.npz` | same, SBT sample with `--MuonBackSSTOnly` (biased, backup) | same (condor 21202017) | `/eos/user/g/gfrisell/MS/Simulation_Results/TRY_2026_EM_SST1_origin` |
 | `sbt_test_1file/straw_v2_{SBT,noSBT}_test_file0.npz` | same, one input chunk (2018 file 0, muons 1–1e5), SBT vs no SBT; n_files = 1 | `Straw_rate_DSST_v2.py test` | `/eos/user/g/gfrisell/MS/TRY_2026_EM_SBT_test/0_100000_1`, `.../TRY_2026_EM_noSBT_full/0_100000_1` |
 | `sbt_test_1file/eorigin_DSST1_{SBT,noSBT}_test_file0.npz` | start z, hit z and event weight (raw w) of every e± track crossing DSST1 | `scripts/lxplus/eorigin2.py` | same two files |
 | `dsst1_secondaries_hist.npz` | DSST1 secondaries: tables origin × species for all / p>1 / good, initial μ, production-z and production-point maps, p–pT, x–y maps (5 cm), p spectra | `scripts/make_histos/make_dsst1_secondaries_hist.py` | see below |

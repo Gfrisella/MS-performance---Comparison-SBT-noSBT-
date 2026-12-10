@@ -1,6 +1,6 @@
 # Rate per straw in the four DSST stations, split by particle type, + momentum spectra per station (2026-12-08).
 # Extends Straw_rate_DSST.py (2026-11-24). Runs on both FairShip samples:
-#   TRY_2026_EM_noSBT_full (--balloonOnly)  and  TRY_2026_EM_SST1_origin (SBT, --MuonBackSSTOnly --MuonBackFromOrigin).
+#   TRY_2026_EM_noSBT_full (--balloonOnly)  and  TRY_2026_EM_SBT_full (SBT, no filter).
 # detID = station*1e6 + view*1e5 + layer*1e4 + 2000 + straw (views 0..3, layers 0/1, straw 1..~316).
 # Straw hit = one (track, detID) pair per event. Spectrum = one entry per (track, station), momentum of its first point.
 # Classes: mu_in (|pdg| 13, process Transportation = muon of the initial sample), e, mu_sec, pi, p, K, other (charged),

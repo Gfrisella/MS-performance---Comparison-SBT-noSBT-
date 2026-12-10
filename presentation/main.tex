@@ -119,8 +119,7 @@
     sample & vessel & options & jobs & status \\ \midrule
     \texttt{TRY\_2026\_EM\_noSBT\_full} & 0.35 mm mylar balloon only & \texttt{--MuonBack --balloonOnly} & 4160 & done \\
     \texttt{TRY\_2026\_EM\_SBT\_test}   & balloon + Al walls + LS SBT & \texttt{--MuonBack} & 1 & done (4.3 h) \\
-    \texttt{TRY\_2026\_EM\_SBT\_full}   & balloon + Al walls + LS SBT & \texttt{--MuonBack} & 4160 & \textbf{running} (21208171) \\
-    \texttt{TRY\_2026\_EM\_SST1\_origin} & balloon + Al walls + LS SBT & \texttt{--MuonBackSSTOnly --MuonBackFromOrigin} & 4160 & done, \textbf{biased} \\ \bottomrule
+    \texttt{TRY\_2026\_EM\_SBT\_full}   & balloon + Al walls + LS SBT & \texttt{--MuonBack} & 4160 & \textbf{running} (21208171) \\ \bottomrule
   \end{tabular}
   \vspace{8pt}
   \begin{columns}[T]
@@ -132,7 +131,6 @@
     \end{column}
     \begin{column}{0.48\textwidth}\btf
       \begin{itemize}
-        \item SST1\_origin keeps only events with a muon at the plane before DSST1 $\Rightarrow$ loses the EM showers of the other muons; backup only
         \item Analysis: \texttt{Straw\_rate\_DSST\_v2.py} on condor (100 jobs per sample), merged histograms
       \end{itemize}
     \end{column}
@@ -358,16 +356,6 @@
 \end{btframe}
 
 \appendix
-\begin{btframe}{Backup · filtered sample}{Sample with SBT, only events with a muon at SST1}
-  \centering
-  \includegraphics[width=0.80\textwidth]{station_summary.png}
-  \btf
-  \begin{itemize}
-    \item \texttt{TRY\_2026\_EM\_SST1\_origin} (\texttt{--MuonBackSSTOnly}) keeps only events with a muon at the plane before DSST1
-    \item Muons $p>1$ agree with the unbiased sample (ratio 0.9--1.3); $e^\pm$ 15$\times$ lower: biased, not used
-  \end{itemize}
-\end{btframe}
-
 \begin{btframe}{Backup · SBT test}{Rate per straw vs $y$, SBT vs no SBT, one input file}
   \centering
   \includegraphics[width=0.72\textwidth]{sbt_test_straw_vs_y.png}
